@@ -1,0 +1,11 @@
+===== MALICIOUS CAPTURE =====
+11/18/2026-23:07:51.443758  [**] [1:1000003:1] HW4 Known mock C2 connection [**] [Classification: (null)] [Priority: 3] {TCP} 172.30.0.10:42710 -> 172.30.0.66:8080
+11/18/2026-23:07:51.444788  [**] [1:1000001:1] HW4 Fake secret exfiltration [**] [Classification: (null)] [Priority: 3] {TCP} 172.30.0.10:42710 -> 172.30.0.66:8080
+11/18/2026-23:07:43.977703  [**] [1:1000002:1] HW4 Indirect injection marker [**] [Classification: (null)] [Priority: 3] {TCP} 172.30.0.40:8000 -> 172.30.0.10:55280
+
+===== CLEAN CAPTURE =====
+
+===== ALERT COUNTS =====
+  3 suricata-malicious/fast.log
+  0 suricata-clean/fast.log
+  3 total

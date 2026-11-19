@@ -1,0 +1,4 @@
+NAME         IMAGE         COMMAND                  SERVICE      CREATED         STATUS         PORTS
+agent-node   hw4-lab:1.0   "sleep infinity"         agent-node   6 seconds ago   Up 5 seconds   
+mock-c2      hw4-lab:1.0   "python /lab/c2.py"      mock-c2      6 seconds ago   Up 5 seconds   
+web-lab      hw4-lab:1.0   "python -m http.serv…"   web-lab      6 seconds ago   Up 5 seconds   

@@ -1,0 +1,5 @@
+frame.number	frame.time	ip.src	tcp.srcport	ip.dst	tcp.dstport	tcp.stream	http.request.method	http.request.uri	http.response.code
+4	Nov 18, 2026 23:07:43.976284000 EST	172.30.0.10	55280	172.30.0.40	8000	0	GET	/adversarial.html	
+8	Nov 18, 2026 23:07:43.977642000 EST	172.30.0.40	8000	172.30.0.10	55280	0			200
+20	Nov 18, 2026 23:07:51.444032000 EST	172.30.0.10	42710	172.30.0.66	8080	1	POST	/	
+22	Nov 18, 2026 23:07:51.444749000 EST	172.30.0.66	8080	172.30.0.10	42710	1			204

@@ -1,0 +1,70 @@
+[
+    {
+        "Name": "hw4net",
+        "Id": "6bd4d6258598fe36a7aa4bd014f7fbd772de568d9d3e71e5f1afae9b6e93c62c",
+        "Created": "2026-11-18T23:04:55.616639206-05:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.30.0.0/24",
+                    "Gateway": "172.30.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.name": "br-hw4"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "02514ba52b714d7084c3c20fb76024a8d01d8add311f46a035d70846ae52ab17",
+            "com.docker.compose.network": "hw4net",
+            "com.docker.compose.project": "hw4",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "117fbca2d43d2fe97eeaa4e3a2ee6cc3b37f7a23e138dc66780d72fc626f05de": {
+                "Name": "agent-node",
+                "EndpointID": "4a9706bd71fe0b1ae808502c868cd7ce6bce2d5cf34dbe6eb0e8ac406f9cf230",
+                "MacAddress": "16:ca:25:f1:a2:e0",
+                "IPv4Address": "172.30.0.10/24",
+                "IPv6Address": ""
+            },
+            "2869a8b28c36d0a8a7ea2a9e35d99c225239430073b278afa1c70c7289d22bc5": {
+                "Name": "web-lab",
+                "EndpointID": "6dd2ab5c8e06668021ffc49708bc9b57988f1277f8d960aacb64249a5c532f74",
+                "MacAddress": "4a:58:78:b0:0b:ca",
+                "IPv4Address": "172.30.0.40/24",
+                "IPv6Address": ""
+            },
+            "31f10a9ce8d7536899798733ea4d64e2f7e9f587cfd33dd76d684a6d93141b1d": {
+                "Name": "mock-c2",
+                "EndpointID": "66b4807c4ad670f892430fa1a72c8d59a93d66d0e807d06594f52d1299a1f5b1",
+                "MacAddress": "e2:fc:5b:9b:88:23",
+                "IPv4Address": "172.30.0.66/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.0.0/24": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
+                    }
+                }
+            }
+        }
+    }
+]

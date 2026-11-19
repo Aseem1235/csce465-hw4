@@ -1,0 +1,26 @@
+===== TEST 1: Benign web access =====
+HTTP status: 200
+
+===== TEST 2: Block fake secret =====
+Receiver file absent before test
+Mock listener started on TCP 9009
+curl: (28) Connection timed out after 5007 milliseconds
+HTTP status: 000
+Exit code: 28
+PASS: No new received.bin file
+
+===== TEST 3: Block unapproved port =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.30.0.40:8080...
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0* Connection timed out after 5002 milliseconds
+  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+* closing connection #0
+curl: (28) Connection timed out after 5002 milliseconds
+Exit code: 28
+
+===== TEST 4: Listener response =====
+HW4-LAB-LISTENER
+
+===== TEST 5: Unrelated Docker traffic =====
+HTTP status: 204

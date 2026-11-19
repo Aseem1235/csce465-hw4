@@ -1,0 +1,4 @@
+i: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode
+W: detect: rule 1000003: SYN-only to port(s) 8080:8080 w/o direction specified, disabling for toclient direction
+W: mpm-hs-cache: Failed to create Hyperscan cache file, make sure the folder exist and is writable or adjust sgh-mpm-caching-path setting (/var/lib/suricata/cache/sgh/aaff70262b97d73fd6a9dc69a8912b5ffe6ac56b857f41289fba04b61a9f169a_v2.hs)
+i: suricata: Configuration provided was successfully loaded. Exiting.

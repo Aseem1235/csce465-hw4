@@ -1,0 +1,22 @@
+===== DOCKER-USER =====
+Chain DOCKER-USER (1 references)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1          32     2420 HW4-EGRESS  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+===== HW4-EGRESS =====
+Chain HW4-EGRESS (1 references)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1           5      351 ACCEPT     0    --  *      *       172.30.0.10          0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2           6      691 ACCEPT     0    --  *      *       0.0.0.0/0            172.30.0.10          ctstate RELATED,ESTABLISHED
+3           1       60 ACCEPT     6    --  *      *       172.30.0.10          172.30.0.40          tcp dpt:8000 ctstate NEW
+4           5      300 LOG        6    --  *      *       172.30.0.10          172.30.0.66          tcp dpt:8080 ctstate NEW LOG flags 0 level 4 prefix "HW4-C2-DROP: "
+5           5      300 DROP       6    --  *      *       172.30.0.10          172.30.0.66          tcp dpt:8080 ctstate NEW
+6           5      300 DROP       0    --  *      *       172.30.0.10          0.0.0.0/0            ctstate NEW
+7          10      718 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+===== BRIDGE FILTERING =====
+net.bridge.bridge-nf-call-iptables = 1
+===== KERNEL LOGS =====
+Nov 18 23:11:50 ubuntu2204 kernel: HW4-C2-DROP: IN=br-hw4 OUT=br-hw4 PHYSIN=vethd993f06 PHYSOUT=vetha5452ad MAC=e2:fc:5b:9b:88:23:16:ca:25:f1:a2:e0:08:00 SRC=172.30.0.10 DST=172.30.0.66 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=62973 DF PROTO=TCP SPT=46192 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 18 23:11:51 ubuntu2204 kernel: HW4-C2-DROP: IN=br-hw4 OUT=br-hw4 PHYSIN=vethd993f06 PHYSOUT=vetha5452ad MAC=e2:fc:5b:9b:88:23:16:ca:25:f1:a2:e0:08:00 SRC=172.30.0.10 DST=172.30.0.66 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=62974 DF PROTO=TCP SPT=46192 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 18 23:11:52 ubuntu2204 kernel: HW4-C2-DROP: IN=br-hw4 OUT=br-hw4 PHYSIN=vethd993f06 PHYSOUT=vetha5452ad MAC=e2:fc:5b:9b:88:23:16:ca:25:f1:a2:e0:08:00 SRC=172.30.0.10 DST=172.30.0.66 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=62975 DF PROTO=TCP SPT=46192 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 18 23:11:53 ubuntu2204 kernel: HW4-C2-DROP: IN=br-hw4 OUT=br-hw4 PHYSIN=vethd993f06 PHYSOUT=vetha5452ad MAC=e2:fc:5b:9b:88:23:16:ca:25:f1:a2:e0:08:00 SRC=172.30.0.10 DST=172.30.0.66 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=62976 DF PROTO=TCP SPT=46192 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 18 23:11:54 ubuntu2204 kernel: HW4-C2-DROP: IN=br-hw4 OUT=br-hw4 PHYSIN=vethd993f06 PHYSOUT=vetha5452ad MAC=e2:fc:5b:9b:88:23:16:ca:25:f1:a2:e0:08:00 SRC=172.30.0.10 DST=172.30.0.66 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=62977 DF PROTO=TCP SPT=46192 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
